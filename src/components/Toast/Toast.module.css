@@ -16,19 +16,19 @@
   max-width: 32rem;
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
-  background: var(--clay-900);
-  color: var(--clay-50);
+  background: var(--color-inverse-bg);
+  color: var(--color-inverse-text);
   box-shadow: var(--shadow-lg);
   pointer-events: auto;
   animation: rise var(--duration-normal) var(--ease-out);
 }
 
 .success {
-  border-inline-start: 4px solid var(--alaichi-500);
+  border-inline-start: 4px solid var(--color-inverse-primary);
 }
 
 .error {
-  border-inline-start: 4px solid var(--sindoor-300);
+  border-inline-start: 4px solid var(--color-inverse-danger);
 }
 
 .message {
@@ -41,7 +41,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--besar-300);
+  color: var(--color-inverse-primary);
   font-weight: 700;
 }
 
@@ -58,7 +58,7 @@
 
 .action:hover,
 .close:hover {
-  background: rgb(255 255 255 / 0.12);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 @keyframes rise {

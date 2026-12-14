@@ -1,7 +1,7 @@
 /*
- * Design tokens. Colour names come from the kitchen: sindoor (vermilion),
- * besar (turmeric), alaichi (cardamom), and a warm clay neutral scale.
- * Every foreground/background pair used in the UI meets WCAG 2.2 AA.
+ * Design tokens. The theme colours below are the only place colour values
+ * live; components use the semantic --color-* aliases or the art tokens.
+ * The dark theme applies on screen only, so printing always uses light.
  */
 :root {
   --font-sans:
@@ -52,101 +52,126 @@
   --z-overlay: 40;
   --z-dialog: 50;
   --z-toast: 60;
-
-  /* Palette */
-  --sindoor-50: #fdf1ee;
-  --sindoor-100: #fadcd4;
-  --sindoor-300: #ec8e78;
-  --sindoor-500: #c8421f;
-  --sindoor-600: #a8361a;
-  --sindoor-700: #872b15;
-  --besar-100: #fdf0c8;
-  --besar-300: #f6cf5c;
-  --besar-500: #d99a0b;
-  --besar-700: #8a5f00;
-  --alaichi-100: #dcefe2;
-  --alaichi-500: #2f7d4b;
-  --alaichi-700: #1f5a35;
-  --clay-0: #ffffff;
-  --clay-50: #fbf8f4;
-  --clay-100: #f4eee6;
-  --clay-200: #e7ddd1;
-  --clay-300: #d2c3b3;
-  --clay-500: #8c7967;
-  --clay-600: #6b5a4a;
-  --clay-700: #4d3f33;
-  --clay-800: #33291f;
-  --clay-900: #211a13;
-  --clay-950: #15100b;
 }
 
+/* Theme colours: light (default). */
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --color-bg: var(--clay-50);
-  --color-surface: var(--clay-0);
-  --color-surface-raised: var(--clay-0);
-  --color-surface-sunken: var(--clay-100);
-  --color-border: var(--clay-200);
-  --color-border-strong: var(--clay-300);
-  --color-text: var(--clay-900);
-  --color-text-muted: var(--clay-600);
-  --color-text-inverse: var(--clay-0);
-  --color-primary: var(--sindoor-600);
-  --color-primary-hover: var(--sindoor-700);
-  --color-primary-soft: var(--sindoor-50);
-  --color-on-primary: var(--clay-0);
-  --color-accent: var(--besar-500);
-  --color-accent-soft: var(--besar-100);
-  --color-on-accent: var(--clay-950);
-  --color-success: var(--alaichi-500);
-  --color-success-soft: var(--alaichi-100);
-  --color-warning: var(--besar-700);
-  --color-warning-soft: var(--besar-100);
-  --color-danger: #b3261e;
-  --color-danger-soft: #fbe3e1;
-  --color-focus: #1d5fd1;
-  --color-highlight: #fde68a;
-  --color-highlight-text: var(--clay-950);
-  --shadow-sm: 0 1px 2px rgb(33 26 19 / 0.08);
-  --shadow-md: 0 2px 4px rgb(33 26 19 / 0.06), 0 6px 16px rgb(33 26 19 / 0.08);
-  --shadow-lg: 0 12px 32px rgb(33 26 19 / 0.16);
-  --skeleton-from: var(--clay-100);
-  --skeleton-to: var(--clay-200);
+  --bg: #f7f8f5;
+  --surface: #ffffff;
+  --text: #17201a;
+  --text-muted: #566159;
+  --border: #dde2da;
+  --primary: #1f6b45;
+  --on-primary: #ffffff;
+  --primary-soft: #e3f0e8;
+  --diet-text: #1f6b45;
+  --diet-bg: #e3f0e8;
+  --chip-bg: #ecefe9;
+  --art-bg: #e9efe6;
+  --art-circle: #dce6d7;
+  --plate: #ffffff;
+  --plate-edge: #d5ddd0;
+
+  /* Supporting colours outside the core palette. */
+  --primary-hover: #18573a;
+  --border-strong: #8a968d;
+  --accent: #d99a0b;
+  --accent-soft: #fdf0c8;
+  --warning: #8a5f00;
+  --warning-soft: #fdf0c8;
+  --danger: #b3261e;
+  --danger-soft: #fbe3e1;
+  --highlight: #fde68a;
+  --inverse-primary: #6ccb96;
+  --inverse-danger: #f2a49d;
+  --art-line: #6b7a6f;
+  --art-pan: #343b36;
+  --shadow-rgb: 23 32 26;
+  --shadow-strength: 1;
+  --scrim: rgb(23 32 26 / 0.55);
 }
 
-[data-theme='dark'] {
-  color-scheme: dark;
-  --color-bg: var(--clay-950);
-  --color-surface: var(--clay-900);
-  --color-surface-raised: var(--clay-800);
-  --color-surface-sunken: #0e0a07;
-  --color-border: var(--clay-700);
-  --color-border-strong: var(--clay-600);
-  --color-text: var(--clay-100);
-  --color-text-muted: var(--clay-300);
-  --color-text-inverse: var(--clay-950);
-  --color-primary: var(--sindoor-300);
-  --color-primary-hover: var(--sindoor-100);
-  --color-primary-soft: #3a1b12;
-  --color-on-primary: var(--clay-950);
-  --color-accent: var(--besar-300);
-  --color-accent-soft: #3b2c06;
-  --color-on-accent: var(--clay-950);
-  --color-success: #7cc79a;
-  --color-success-soft: #13301f;
-  --color-warning: var(--besar-300);
-  --color-warning-soft: #3b2c06;
-  --color-danger: #f2a49d;
-  --color-danger-soft: #3d1512;
-  --color-focus: #8ab4ff;
-  --color-highlight: #6b4e00;
-  --color-highlight-text: var(--clay-50);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.45);
-  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.6);
-  --skeleton-from: var(--clay-800);
-  --skeleton-to: var(--clay-700);
+/* Theme colours: dark. */
+@media screen {
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #0f1411;
+    --surface: #171e1a;
+    --text: #ecf1ed;
+    --text-muted: #a3afa6;
+    --border: #2c3630;
+    --primary: #6ccb96;
+    --on-primary: #08200f;
+    --primary-soft: #1b3226;
+    --diet-text: #8ad6ab;
+    --diet-bg: #1b3226;
+    --chip-bg: #222b25;
+    --art-bg: #1c2520;
+    --art-circle: #243029;
+    --plate: #dce3dd;
+    --plate-edge: #aab5ac;
+
+    --primary-hover: #8ad6ab;
+    --border-strong: #5f6b63;
+    --accent: #f6cf5c;
+    --accent-soft: #3b2c06;
+    --warning: #f6cf5c;
+    --warning-soft: #3b2c06;
+    --danger: #f2a49d;
+    --danger-soft: #3d1512;
+    --highlight: #6b4e00;
+    --inverse-primary: #1f6b45;
+    --inverse-danger: #b3261e;
+    --art-line: #6b7a6f;
+    --art-pan: #343b36;
+    --shadow-rgb: 0 0 0;
+    --shadow-strength: 4;
+    --scrim: rgb(0 0 0 / 0.6);
+  }
+}
+
+/* Semantic aliases used by components. */
+:root,
+[data-theme] {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface);
+  --color-surface-sunken: var(--chip-bg);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--diet-text);
+  --color-success-soft: var(--diet-bg);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-focus: var(--primary);
+  --color-highlight: var(--highlight);
+  --color-highlight-text: var(--text);
+  --color-inverse-bg: var(--text);
+  --color-inverse-text: var(--bg);
+  --color-inverse-primary: var(--inverse-primary);
+  --color-inverse-danger: var(--inverse-danger);
+  --color-scrim: var(--scrim);
+  --shadow-sm: 0 1px 2px
+    rgb(var(--shadow-rgb) / calc(0.08 * var(--shadow-strength)));
+  --shadow-md:
+    0 2px 4px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-strength))),
+    0 6px 16px rgb(var(--shadow-rgb) / calc(0.08 * var(--shadow-strength)));
+  --shadow-lg: 0 12px 32px
+    rgb(var(--shadow-rgb) / calc(0.16 * var(--shadow-strength)));
+  --skeleton-from: var(--chip-bg);
+  --skeleton-to: var(--border);
 }
 
 @media (prefers-reduced-motion: reduce) {

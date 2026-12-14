@@ -26,14 +26,13 @@ export function RecipeArt({ art, title, className }: RecipeArtProps) {
     <svg
       viewBox="0 0 160 120"
       className={[styles.art, className].filter(Boolean).join(' ')}
-      style={{ backgroundColor: shade(art.colour, 0.82) }}
       role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
-      <circle cx="132" cy="20" r="26" fill={palette.light} opacity="0.5" />
-      <circle cx="18" cy="104" r="18" fill={palette.light} opacity="0.4" />
+      <circle cx="132" cy="20" r="26" fill="var(--art-circle)" />
+      <circle cx="18" cy="104" r="18" fill="var(--art-circle)" />
       <Dish {...palette} />
     </svg>
   );

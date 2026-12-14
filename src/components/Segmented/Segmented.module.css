@@ -44,8 +44,8 @@
 }
 
 .option:has(input:checked) {
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   box-shadow: var(--shadow-sm);
 }
 

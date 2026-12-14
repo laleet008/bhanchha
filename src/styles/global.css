@@ -131,11 +131,8 @@ ol[role='list'] {
 
 @media print {
   :root {
-    --color-bg: #fff;
-    --color-surface: #fff;
-    --color-text: #000;
-    --color-text-muted: #333;
-    --color-border: #999;
+    --color-bg: var(--surface);
+    --color-border: var(--border-strong);
   }
 
   body {

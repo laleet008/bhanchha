@@ -39,7 +39,9 @@ export function useApplySettings() {
     const root = document.documentElement;
     root.dataset.theme = resolved;
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute('content', resolved === 'dark' ? '#15100b' : '#a8361a');
+    const token = resolved === 'dark' ? '--bg' : '--primary';
+    const colour = getComputedStyle(root).getPropertyValue(token).trim();
+    if (colour) meta?.setAttribute('content', colour);
   }, [resolved]);
 
   useEffect(() => {

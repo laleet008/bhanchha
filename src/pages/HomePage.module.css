@@ -8,7 +8,7 @@
   background:
     radial-gradient(
       circle at 85% 20%,
-      color-mix(in srgb, var(--color-accent) 35%, transparent),
+      color-mix(in srgb, var(--color-primary) 22%, transparent),
       transparent 45%
     ),
     linear-gradient(135deg, var(--color-primary-soft), var(--color-surface) 70%);

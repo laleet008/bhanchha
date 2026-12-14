@@ -3,15 +3,8 @@
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 4 / 3;
-  --art-plate: #fffdf8;
-  --art-rim: #e4dccd;
-  --art-line: #7a6a58;
-  --art-shine: rgb(255 255 255 / 0.55);
-  --art-pan: #3b3633;
-}
-
-:root[data-theme='dark'] .art {
-  filter: saturate(0.9) brightness(0.92);
-  --art-plate: #f1ebe0;
-  --art-rim: #cfc4b2;
+  background-color: var(--art-bg);
+  --art-plate: var(--plate);
+  --art-rim: var(--plate-edge);
+  --art-shine: color-mix(in srgb, var(--plate) 55%, transparent);
 }
