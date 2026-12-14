@@ -81,10 +81,14 @@ console.log(
 );
 
 if (testFiles.length > 0) {
-  const testOutput = execFileSync('cloc', ['--json', '--quiet', '--list-file=-'], {
-    input: testFiles.join('\n'),
-    encoding: 'utf8',
-  });
+  const testOutput = execFileSync(
+    'cloc',
+    ['--json', '--quiet', '--list-file=-'],
+    {
+      input: testFiles.join('\n'),
+      encoding: 'utf8',
+    },
+  );
   const tests = JSON.parse(testOutput).SUM.code;
   console.log(`\nOf which tests: ${tests} (${testFiles.length} files)`);
 }

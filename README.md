@@ -54,6 +54,20 @@ npm run dev        # http://localhost:5173, with the API served by a Vite plugin
 | `npm run typecheck`     | TypeScript project build, no emit      |
 | `npm run count:loc`     | Count hand-written source lines (cloc) |
 
+## Deployment
+
+Live at **https://bhanchha.vercel.app**.
+
+On Vercel the build runs `npm run build && node scripts/vercel-output.mjs` (see
+`vercel.json`). The script writes Vercel's Build Output API layout: `dist/` becomes the static
+site, and each API route in `netlify/functions/` is bundled into one self-contained Edge
+function at the same `/api/<route>` path. Other paths fall back to `index.html` for
+client-side routing.
+
+```sh
+npx vercel deploy --prod
+```
+
 ## Architecture
 
 ```
