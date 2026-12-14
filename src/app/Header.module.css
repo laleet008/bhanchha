@@ -29,13 +29,6 @@
   color: var(--color-primary);
 }
 
-.brandNative {
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-text-muted);
-}
-
 .primaryNav {
   display: none;
   margin-inline-start: auto;

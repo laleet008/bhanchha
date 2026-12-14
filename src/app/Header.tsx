@@ -30,12 +30,7 @@ export function Header() {
       <div className={`container ${styles.inner}`}>
         <Link to="/" className={styles.brand}>
           <LogoMark />
-          <span>
-            {t('app.name')}{' '}
-            <span className={styles.brandNative} lang="ne">
-              भान्छा
-            </span>
-          </span>
+          <span>{t('app.name')}</span>
         </Link>
         <nav className={styles.primaryNav} aria-label={t('nav.primary')}>
           <ul className={styles.primaryList} role="list">
