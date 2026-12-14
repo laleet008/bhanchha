@@ -27,6 +27,10 @@ export const routes: RouteObject[] = [
           { index: true, lazy: page(() => import('@/pages/HomePage')) },
           { path: 'search', lazy: page(() => import('@/pages/SearchPage')) },
           {
+            path: 'recipe/:id',
+            lazy: page(() => import('@/pages/RecipePage')),
+          },
+          {
             path: 'settings',
             lazy: page(() => import('@/pages/SettingsPage')),
           },

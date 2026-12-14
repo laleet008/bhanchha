@@ -10,6 +10,7 @@ import type {
   RecipeResponse,
   RecipesResponse,
   SearchResponse,
+  SubstitutionOption,
   SuggestResponse,
 } from '../../shared/api/responses';
 import { getCatalogue, type Catalogue } from '../../shared/catalogue';
@@ -19,7 +20,6 @@ import { matchesFilters } from '../../shared/search/filters';
 import { rankByPantry } from '../../shared/search/pantry';
 import { similarRecipes } from '../../shared/search/similar';
 import { suggest } from '../../shared/search/suggest';
-import type { Substitution } from '../../shared/schema/substitution';
 import { toSummary } from '../../shared/types/recipe';
 import { badRequest, notFound, zodIssues, type RouteHandler } from './http';
 
@@ -68,10 +68,16 @@ export function createHandlers(
       }
       const recipe = catalogue.recipeById.get(id);
       if (!recipe) throw notFound(`No recipe with id "${id}"`);
-      const substitutions: Record<string, Substitution[]> = {};
+      const substitutions: Record<string, SubstitutionOption[]> = {};
       for (const line of recipe.ingredients) {
         const options = catalogue.substitutions.get(line.id);
-        if (options) substitutions[line.id] = [...options];
+        if (!options) continue;
+        substitutions[line.id] = options.map((option) => ({
+          ...option,
+          name: option.id
+            ? catalogue.ingredientById.get(option.id)?.name
+            : undefined,
+        }));
       }
       return {
         recipe,

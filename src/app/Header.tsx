@@ -26,7 +26,7 @@ export function Header() {
   const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} no-print`}>
       <div className={`container ${styles.inner}`}>
         <Link to="/" className={styles.brand}>
           <LogoMark />

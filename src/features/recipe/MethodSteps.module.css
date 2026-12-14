@@ -1,0 +1,75 @@
+.method {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.method h2 {
+  margin: 0;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-inline-start: 3rem;
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: -0.1rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.step p {
+  margin: 0;
+  max-inline-size: var(--reading-width);
+}
+
+.tips {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+}
+
+.tips h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-md);
+}
+
+.tips ul {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+@media print {
+  .step {
+    break-inside: avoid;
+  }
+
+  .step::before {
+    border: 1px solid #000;
+    background: none;
+    color: #000;
+  }
+}

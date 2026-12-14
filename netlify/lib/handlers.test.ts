@@ -85,9 +85,13 @@ describe('/api/recipe', () => {
     expect(body.similar).toHaveLength(4);
     expect(body.similar[0]).not.toHaveProperty('steps');
     const used = new Set(body.recipe.ingredients.map((line) => line.id));
-    for (const id of Object.keys(body.substitutions)) {
+    for (const [id, options] of Object.entries(body.substitutions)) {
       expect(used.has(id)).toBe(true);
+      for (const option of options) {
+        if (option.id) expect(option.name?.en).toBeTruthy();
+      }
     }
+    expect(body.substitutions.ghee?.[0]?.name?.en).toBe('Butter');
   });
 
   it('returns 404 for an unknown recipe and 400 without an id', async () => {

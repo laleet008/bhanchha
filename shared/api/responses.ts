@@ -6,11 +6,16 @@ import type { LocalisedName, Recipe, RecipeSummary } from '../types/recipe';
 
 export type { SearchResponse } from '../search/types';
 
+/** A substitution with the replacement ingredient's names filled in. */
+export type SubstitutionOption = Substitution & {
+  name?: LocalisedName | undefined;
+};
+
 export interface RecipeResponse {
   recipe: Recipe;
   similar: RecipeSummary[];
   /** Substitution options keyed by ingredient id, for this recipe only. */
-  substitutions: Record<string, Substitution[]>;
+  substitutions: Record<string, SubstitutionOption[]>;
 }
 
 export interface RecipesResponse {

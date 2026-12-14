@@ -2,12 +2,12 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { z } from 'zod';
 import { DIETS, LANGUAGES, type Diet, type Language } from '@shared/domain';
+import { UNIT_SYSTEMS, type UnitSystem } from '@shared/units/display';
 
 export const THEMES = ['system', 'light', 'dark'] as const;
 export type Theme = (typeof THEMES)[number];
 
-export const UNIT_SYSTEMS = ['metric', 'us'] as const;
-export type UnitSystem = (typeof UNIT_SYSTEMS)[number];
+export { UNIT_SYSTEMS, type UnitSystem };
 
 const settingsSchema = z.object({
   theme: z.enum(THEMES).catch('system'),

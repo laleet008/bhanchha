@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site';
 import { useTranslation } from 'react-i18next';
 
 interface PageMetaProps {
@@ -6,8 +7,6 @@ interface PageMetaProps {
   /** Path used for the canonical and Open Graph URL. */
   path?: string;
 }
-
-const SITE_URL = 'https://bhanchha.netlify.app';
 
 /**
  * Per-page document metadata. React 19 hoists <title>, <meta> and <link>

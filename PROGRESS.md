@@ -9,8 +9,8 @@ build pass.
 | 2   | Data + integrity tests                   | done        |
 | 3   | Search engine + API                      | done        |
 | 4   | Search page                              | done        |
-| 5   | Recipe page                              | in progress |
-| 6   | Favourites                               | todo        |
+| 5   | Recipe page                              | done        |
+| 6   | Favourites                               | in progress |
 | 7   | Pantry                                   | todo        |
 | 8   | Cook mode                                | todo        |
 | 9   | Planner + shopping list                  | todo        |
@@ -72,3 +72,14 @@ build pass.
   Component tests run against the real API handlers through MSW. Coverage
   95% lines / 89% branches. count:loc 12,351. Main chunk now 548 kB (zod in
   the header path) — to split in feature 13.
+- **Feature 5 (recipe page):** `/recipe/:id` with header (native name with
+  `lang`, aliases, diet/course badges, festival links), facts, grouped
+  ingredient list (tick off as you go), servings scaler kept in `?serves=`,
+  metric/US switch saved in settings (spoons unchanged; g→oz/lb, ml→cups;
+  cook-friendly rounding and ½ ¼ ⅓ fractions; locale numbers), substitution
+  dialog (API now returns substitute names; ratio-scaled amounts, diet badges,
+  swap and undo), method with timer badges and tips, nutrition per serving +
+  allergens, similar recipes, print view (`no-print` utility; site chrome
+  hidden), share (Web Share API, clipboard fallback with toast), schema.org
+  Recipe JSON-LD, loading/404/error/offline states. "Total" relabelled
+  "Prep + cook" because resting time is listed separately. count:loc 13,907.

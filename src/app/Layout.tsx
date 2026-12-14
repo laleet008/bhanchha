@@ -37,7 +37,7 @@ export function Layout() {
 
   return (
     <div className={styles.shell}>
-      <a className={styles.skip} href="#main">
+      <a className={`${styles.skip} no-print`} href="#main">
         {t('nav.skip')}
       </a>
       {navigation.state === 'loading' && (
@@ -55,7 +55,7 @@ export function Layout() {
           <Outlet />
         </Suspense>
       </main>
-      <footer className={styles.footer}>
+      <footer className={`${styles.footer} no-print`}>
         <div className={`container ${styles.footerInner}`}>
           <p>{t('footer.note')}</p>
           <ul className={styles.footerLinks} role="list">
