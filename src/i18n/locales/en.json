@@ -1,0 +1,128 @@
+{
+  "app": {
+    "name": "Bhanchha",
+    "tagline": "Find Nepali and Indian recipes, plus favourites from around the world. Search by name or by what is already in your kitchen."
+  },
+  "nav": {
+    "primary": "Main",
+    "all": "All pages",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "home": "Home",
+    "search": "Search",
+    "settings": "Settings",
+    "about": "About"
+  },
+  "footer": {
+    "note": "Recipes, descriptions and illustrations are original to Bhanchha. Nutrition is an estimate."
+  },
+  "action": {
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "state": {
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "errorMessage": "We could not load this. Please try again.",
+    "retry": "Try again",
+    "reload": "Reload page",
+    "routeErrorTitle": "This page failed to load",
+    "offlineTitle": "You are offline",
+    "offlineMessage": "Reconnect to load new recipes. Saved favourites still work offline.",
+    "offlineBanner": "You are offline. Saved recipes are still available."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}}"
+  },
+  "rating": {
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "outOfFive_one": "Rated {{count}} out of 5",
+    "outOfFive_other": "Rated {{count}} out of 5"
+  },
+  "home": {
+    "titleStart": "What's cooking in your",
+    "titleAccent": "bhanchha?",
+    "lede": "Dal bhat to dosa, momo to masala chai. Find a recipe by name in English, नेपाली or हिन्दी, or by what is already in your kitchen.",
+    "learnMore": "About Bhanchha",
+    "toolsTitle": "Tools for your kitchen",
+    "tools": {
+      "search": "Search by name or ingredient in English, Nepali or Hindi, with filters for diet, time and spice.",
+      "settings": "Theme, units, interface language and the diets you follow."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "heading": "This pot is empty",
+    "message": "There is nothing at {{path}}. The link may be old or mistyped.",
+    "search": "Search recipes"
+  },
+  "about": {
+    "title": "About Bhanchha",
+    "lede": "Bhanchha (भान्छा) means kitchen in Nepali. It is a recipe finder for the food of Nepal and India, with dishes from other world cuisines.",
+    "data": {
+      "title": "Where the recipes come from",
+      "body": "Every description and method here was written for Bhanchha in plain words. They are home-style versions; families in every valley and city cook these dishes their own way. Illustrations are drawn in code, not photographed."
+    },
+    "diet": {
+      "title": "How diet and allergen labels work",
+      "body": "Each ingredient knows what it is: meat, dairy, egg, a root vegetable, a source of gluten and so on. Diet and allergen labels are worked out from the ingredients and checked automatically, so a recipe marked vegan never contains ghee. Vegetarian here means no meat, fish or egg. Jain means vegetarian without root vegetables, onion, garlic, mushrooms or honey. Always read the ingredient list if you have an allergy: packaged spices such as hing often contain wheat."
+    },
+    "nutrition": {
+      "title": "Nutrition estimates",
+      "body": "Calories and macronutrients are calculated from typical values for each ingredient and divided by the number of servings. Treat them as a guide, not a measurement."
+    },
+    "privacy": {
+      "title": "Your data stays on your device",
+      "body": "Favourites, notes, meal plans, shopping lists and your own recipes are stored in your browser. Nothing is sent to a server, and you can export everything as a file."
+    },
+    "access": {
+      "title": "Accessibility",
+      "body": "Bhanchha aims to meet WCAG 2.2 AA. Everything works with a keyboard, including the meal planner, and the interface is available in English, Nepali and Hindi. If something gets in your way, please let us know."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "lede": "Make Bhanchha fit your kitchen. Settings are saved on this device.",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "switchTo": {
+      "light": "Switch to light theme",
+      "dark": "Switch to dark theme"
+    },
+    "language": "Language",
+    "interfaceLanguage": "Interface language",
+    "languageHelp": "Recipe names also appear in their native script. You can search in any of these languages.",
+    "units": "Units",
+    "measurementSystem": "Measurement system",
+    "unitSystems": {
+      "metric": "Metric (g, ml)",
+      "us": "US (oz, cups)"
+    },
+    "unitsHelp": "Spoon measures stay as they are. Weights and volumes convert.",
+    "diets": "Diet preferences",
+    "dietsHelp": "Choose the diets you follow. Search can apply them for you.",
+    "applyDiets": "Apply my diet preferences to new searches",
+    "reset": "Reset all settings",
+    "resetDone": "Settings reset to defaults"
+  },
+  "diet": {
+    "vegetarian": "Vegetarian",
+    "vegan": "Vegan",
+    "jain": "Jain",
+    "gluten-free": "Gluten-free",
+    "dairy-free": "Dairy-free",
+    "nut-free": "Nut-free"
+  }
+}
