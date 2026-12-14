@@ -7,8 +7,8 @@ build pass.
 | --- | ---------------------------------------- | ----------- |
 | 1   | Scaffold, tooling, layout, routing, i18n | done        |
 | 2   | Data + integrity tests                   | done        |
-| 3   | Search engine + API                      | in progress |
-| 4   | Search page                              | todo        |
+| 3   | Search engine + API                      | done        |
+| 4   | Search page                              | in progress |
 | 5   | Recipe page                              | todo        |
 | 6   | Favourites                               | todo        |
 | 7   | Pantry                                   | todo        |
@@ -37,3 +37,20 @@ build pass.
   nutrition computed from ingredients (frying oil at 10% absorption). The
   integrity test asserts declared diet/allergen tags equal the derived ones; it
   caught real over-claims (hing contains wheat, egg dishes tagged vegetarian).
+- **Feature 3 (search + API):** Pure search engine in `shared/search`, used by
+  both the Netlify Functions and tests. Text handling: normalisation that keeps
+  Devanagari vowel signs, Devanagari→Latin transliteration, a phonetic key
+  (aloo / alu / आलु meet), plural folding, bounded Damerau–Levenshtein typos
+  used only when nothing is spelled right. Weighted fields (name > aka >
+  ingredients > cuisine/course/festival/diet words in en/ne/hi > tags >
+  description), AND semantics, name bonuses, highlight ranges, "did you mean"
+  respellings, disjunctive facet counts, 7 sorts, page clamping. Ingredient
+  families (choosing "rice" also matches basmati). Similar recipes (Jaccard on
+  non-staple ingredients + cuisine/course/region). Pantry ranking: coverage
+  plus 0.1 per pantry item used (pure coverage favoured tiny recipes).
+  API: `search`, `recipe` (+ similar, substitutions), `recipes?ids=`,
+  `suggest`, `meta`, `pantry`; GET/HEAD only (405 otherwise), typed JSON
+  errors with issue paths (400/404/500), cache headers. One URL-param parser
+  serves both: API rejects on issues, UI drops bad values. A Vite plugin
+  (`vite-plugins/apiDevServer.ts`) serves the same handlers in dev/preview.
+  count:loc 8,443.
