@@ -1,16 +1,23 @@
 import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
 import { cleanup } from '@testing-library/react';
-import { afterEach, beforeAll, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, vi } from 'vitest';
 import i18n from '@/i18n';
+import { server } from './server';
 
 beforeAll(async () => {
+  server.listen({ onUnhandledFrame: 'error' });
   await i18n.changeLanguage('en');
 });
 
 afterEach(() => {
   cleanup();
+  server.resetHandlers();
   localStorage.clear();
+});
+
+afterAll(() => {
+  server.close();
 });
 
 // jsdom does not implement the modal parts of <dialog>.
@@ -45,3 +52,4 @@ if (!partialWindow.matchMedia) {
 }
 
 window.scrollTo = vi.fn();
+Element.prototype.scrollIntoView = vi.fn();

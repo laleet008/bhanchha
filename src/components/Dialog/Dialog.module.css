@@ -18,6 +18,8 @@
 }
 
 .dialog[open] {
+  display: flex;
+  flex-direction: column;
   animation: enter var(--duration-normal) var(--ease-out);
 }
 
@@ -36,6 +38,8 @@
 }
 
 .body {
+  flex: 1;
+  min-height: 0;
   padding: var(--space-5);
   overflow-y: auto;
 }

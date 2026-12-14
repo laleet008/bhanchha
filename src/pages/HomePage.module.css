@@ -32,6 +32,26 @@
   font-size: var(--text-lg);
 }
 
+.heroSearch {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 40rem;
+}
+
+.popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.popularLink {
+  font-weight: 600;
+}
+
 .heroActions {
   display: flex;
   flex-wrap: wrap;

@@ -4,8 +4,13 @@ import { ButtonLink } from '@/components/Button/Button';
 import { Icon } from '@/components/Icon/Icon';
 import { PageMeta } from '@/components/PageMeta/PageMeta';
 import { NAV_ITEMS } from '@/app/navigation';
+import { QuickSearch } from '@/features/search/QuickSearch';
+import { searchHref } from '@/features/search/useSearchState';
 import page from './Page.module.css';
 import styles from './HomePage.module.css';
+
+/** Searches shown as examples; includes Devanagari to show it works. */
+const POPULAR = ['momo', 'dal bhat', 'आलु', 'paneer', 'dosa'];
 
 export default function HomePage() {
   const { t } = useTranslation();
@@ -18,6 +23,21 @@ export default function HomePage() {
           {t('home.titleStart')} <span>{t('home.titleAccent')}</span>
         </h1>
         <p className={styles.heroLede}>{t('home.lede')}</p>
+        <div className={styles.heroSearch}>
+          <QuickSearch id="home-search" />
+          <p className={styles.popular}>
+            <span>{t('home.popular')}</span>
+            {POPULAR.map((q) => (
+              <Link
+                key={q}
+                to={searchHref({ q })}
+                className={styles.popularLink}
+              >
+                {q}
+              </Link>
+            ))}
+          </p>
+        </div>
         <div className={styles.heroActions}>
           <ButtonLink to="/about" variant="secondary" icon="info">
             {t('home.learnMore')}

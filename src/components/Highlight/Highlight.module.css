@@ -1,0 +1,6 @@
+.mark {
+  padding: 0 0.05em;
+  border-radius: 0.2em;
+  background: var(--color-highlight);
+  color: var(--color-highlight-text);
+}

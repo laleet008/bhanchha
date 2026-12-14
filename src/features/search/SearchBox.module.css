@@ -1,0 +1,23 @@
+.search {
+  display: block;
+}
+
+.text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.native {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.type {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}

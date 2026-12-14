@@ -72,6 +72,18 @@ describe('Layout', () => {
     );
   });
 
+  it('links to a new search with saved diets when asked to apply them', () => {
+    useSettingsStore.setState({ diets: ['jain'], applyDietsToSearch: true });
+    setup();
+    const primary = screen.getByRole('navigation', { name: 'Main' });
+    expect(
+      Array.from(primary.querySelectorAll('a')).map((a) =>
+        a.getAttribute('href'),
+      ),
+    ).toContain('/search?diet=jain');
+    useSettingsStore.setState({ applyDietsToSearch: false });
+  });
+
   it('toggles the theme and applies it to the document', async () => {
     const { user } = setup();
     await user.click(

@@ -1,5 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { Layout } from './Layout';
+import { LoadingState } from '@/components/States/States';
 import { RouteError } from './RouteError';
 
 interface PageModule {
@@ -16,12 +17,15 @@ export const routes: RouteObject[] = [
   {
     path: '/',
     element: <Layout />,
+    // Shown while the first page's code loads, before the layout exists.
+    hydrateFallbackElement: <LoadingState />,
     errorElement: <RouteError />,
     children: [
       {
         errorElement: <RouteError />,
         children: [
           { index: true, lazy: page(() => import('@/pages/HomePage')) },
+          { path: 'search', lazy: page(() => import('@/pages/SearchPage')) },
           {
             path: 'settings',
             lazy: page(() => import('@/pages/SettingsPage')),

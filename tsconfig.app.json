@@ -11,5 +11,5 @@
       "@testing-library/jest-dom/vitest"
     ]
   },
-  "include": ["src", "shared"]
+  "include": ["src", "shared", "netlify/lib"]
 }

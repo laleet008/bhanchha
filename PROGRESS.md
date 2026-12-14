@@ -8,8 +8,8 @@ build pass.
 | 1   | Scaffold, tooling, layout, routing, i18n | done        |
 | 2   | Data + integrity tests                   | done        |
 | 3   | Search engine + API                      | done        |
-| 4   | Search page                              | in progress |
-| 5   | Recipe page                              | todo        |
+| 4   | Search page                              | done        |
+| 5   | Recipe page                              | in progress |
 | 6   | Favourites                               | todo        |
 | 7   | Pantry                                   | todo        |
 | 8   | Cook mode                                | todo        |
@@ -54,3 +54,21 @@ build pass.
   serves both: API rejects on issues, UI drops bad values. A Vite plugin
   (`vite-plugins/apiDevServer.ts`) serves the same handlers in dev/preview.
   count:loc 8,443.
+- **Feature 4 (search page):** `/search` with URL as the source of truth
+  (`useSearchState`: lenient parse, invalid params and out-of-range pages
+  repaired with `replace`; any non-page change resets to page 1). Typing is
+  debounced 350 ms into the URL (history replace); Enter, suggestions and
+  filters push. Accessible combobox (ARIA 1.2, aria-activedescendant) used for
+  search suggestions (recipes/ingredients/cuisines/festivals, 150 ms debounce,
+  TanStack abort signals cancel stale requests), recent searches (persisted,
+  validated) and the multilingual ingredient picker. Filter panel with
+  disjunctive facet counts in a sidebar (≥64rem) or dialog (mobile), active
+  filter chips, sort, page size, numbered pagination that focuses results,
+  highlighted matches, "did you mean", skeleton/empty/error/offline states.
+  RecipeArt: 22 original SVG dish illustrations from each recipe's colour
+  descriptor. Saved diets are applied to new searches via links (header,
+  home quick search). Vocabulary labels (cuisines, 37 regions, courses,
+  festivals, spice, allergens, sorts, ingredient categories) in en/ne/hi.
+  Component tests run against the real API handlers through MSW. Coverage
+  95% lines / 89% branches. count:loc 12,351. Main chunk now 548 kB (zod in
+  the header path) — to split in feature 13.

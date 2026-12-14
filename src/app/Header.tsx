@@ -5,6 +5,7 @@ import { Button } from '@/components/Button/Button';
 import { Icon } from '@/components/Icon/Icon';
 import { LogoMark } from '@/components/Logo/Logo';
 import { useResolvedTheme } from '@/features/settings/useApplySettings';
+import { useNewSearchHref } from '@/features/search/useNewSearch';
 import { useSettingsStore } from '@/features/settings/settingsStore';
 import styles from './Header.module.css';
 import { NAV_ITEMS } from './navigation';
@@ -19,6 +20,8 @@ export function Header() {
   const resolvedTheme = useResolvedTheme();
   const setTheme = useSettingsStore((state) => state.setTheme);
 
+  const newSearch = useNewSearchHref();
+  const hrefOf = (to: string) => (to === '/search' ? newSearch : to);
   const primary = NAV_ITEMS.filter((item) => item.primary);
   const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
 
@@ -38,7 +41,7 @@ export function Header() {
           <ul className={styles.primaryList} role="list">
             {primary.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to} className={styles.link}>
+                <NavLink to={hrefOf(item.to)} className={styles.link}>
                   <Icon name={item.icon} size={18} />
                   {t(item.labelKey)}
                 </NavLink>
@@ -68,7 +71,7 @@ export function Header() {
           <ul className={styles.menuList} role="list">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to} className={styles.link}>
+                <NavLink to={hrefOf(item.to)} className={styles.link}>
                   <Icon name={item.icon} size={18} />
                   {t(item.labelKey)}
                 </NavLink>
